@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, PhoneCall, ShieldAlert } from "lucide-react";
 import { api, ApiError, type CancelResponse, type Order } from "@/lib/api";
@@ -14,20 +14,36 @@ function action(p: number, threshold: number) {
   return { label: "No action needed", icon: CheckCircle2, color: "text-emerald-400" };
 }
 
+const GENERIC_ERROR = "Something went wrong. Please try again later.";
+
 export default function CancelRiskPage() {
   const [result, setResult] = useState<CancelResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Ignores responses that arrive after the page is left, and only the latest request may update the result.
+  const mounted = useRef(true);
+  const latestRequest = useRef(0);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const check = async (o: Order) => {
+    const requestId = ++latestRequest.current;
     setLoading(true);
     setError("");
     try {
-      setResult(await api.cancel(o));
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Unexpected error please try again later");
+      const res = await api.cancel(o);
+      if (!mounted.current || requestId !== latestRequest.current) return;
+      setResult(res);
+    } catch (e: unknown) {
+      if (!mounted.current || requestId !== latestRequest.current) return;
+      setError(e instanceof ApiError ? e.message : GENERIC_ERROR);
     } finally {
-      setLoading(false);
+      if (mounted.current && requestId === latestRequest.current) setLoading(false);
     }
   };
 
