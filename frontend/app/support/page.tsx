@@ -15,6 +15,8 @@ const SUGGESTIONS = [
   "Do you deliver to London?",
 ];
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
 export default function SupportPage() {
   const [messages, setMessages] = useState<Message[]>([
     { role: "bot", text: "Hi! Ask me about refunds, delays, payments, your account or other help-centre policies." },
@@ -22,24 +24,40 @@ export default function SupportPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
+  const mounted = useRef(true);
 
   // Braces matter: the effect must return nothing (newer browsers make scrollIntoView return a Promise).
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  // Tracks whether the component is still mounted so late responses don't update unmounted state.
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
   const send = async (question: string) => {
-    if (!question.trim() || loading) return;
-    setMessages((m) => [...m, { role: "user", text: question }]);
+    const trimmed = question.trim();
+    if (!trimmed || loading) return;
+
+    setMessages((m) => [...m, { role: "user", text: trimmed }]);
     setInput("");
     setLoading(true);
+
     try {
-      const res = await api.ask(question);
+      const res = await api.ask(trimmed);
+      if (!mounted.current) return;
       setMessages((m) => [...m, { role: "bot", text: res.answer, meta: res }]);
-    } catch (e) {
-      setMessages((m) => [...m, { role: "bot", text: e instanceof ApiError ? e.message : "Unexpected error" }]);
+    } catch (e: unknown) {
+      if (!mounted.current) return;
+      // An ApiError carries a message the server meant for users; anything else is treated as a network or unknown failure.
+      const text = e instanceof ApiError ? e.message : GENERIC_ERROR;
+      setMessages((m) => [...m, { role: "bot", text, meta: undefined }]);
     } finally {
-      setLoading(false);
+      if (mounted.current) setLoading(false);
     }
   };
 
@@ -78,14 +96,14 @@ export default function SupportPage() {
         <div className="border-t border-white/5 p-4">
           <div className="mb-3 flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
-              <button key={s} onClick={() => send(s)} className="rounded-full bg-white/5 px-3 py-1 text-xs text-muted ring-1 ring-white/10 hover:text-fg">
+              <button key={s} onClick={() => send(s)} disabled={loading} className="rounded-full bg-white/5 px-3 py-1 text-xs text-muted ring-1 ring-white/10 hover:text-fg disabled:opacity-60">
                 {s}
               </button>
             ))}
           </div>
           <form onSubmit={submit} className="flex gap-2">
-            <input className="field" placeholder="Type your question..." value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} />
-            <button disabled={loading} className="grid w-12 shrink-0 place-items-center rounded-xl bg-accent text-white transition hover:brightness-110 disabled:opacity-60">
+            <input className="field" placeholder="Type your question..." value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} disabled={loading} />
+            <button disabled={loading || !input.trim()} className="grid w-12 shrink-0 place-items-center rounded-xl bg-accent text-white transition hover:brightness-110 disabled:opacity-60">
               <Send size={18} />
             </button>
           </form>
