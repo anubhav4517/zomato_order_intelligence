@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+chroma_store
+logs
+frontend
+docs
+reports
+tests
+scripts
+*.md
+*.pdf
+*.docx

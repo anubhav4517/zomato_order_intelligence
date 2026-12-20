@@ -1,0 +1,172 @@
+{
+ "backend": "stub",
+ "n": 100,
+ "prompts": {
+  "zero_shot": {
+   "accuracy": 1.0,
+   "invalid_rate": 0.0,
+   "precision": {
+    "delivery_delay": 1.0,
+    "refund": 1.0,
+    "wrong_item": 1.0,
+    "payment_failure": 1.0,
+    "food_quality": 1.0,
+    "account": 1.0
+   },
+   "recall": {
+    "delivery_delay": 1.0,
+    "refund": 1.0,
+    "wrong_item": 1.0,
+    "payment_failure": 1.0,
+    "food_quality": 1.0,
+    "account": 1.0
+   },
+   "confusion": [
+    [
+     18,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     13,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     18,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     23,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     13
+    ]
+   ],
+   "invalid_by_class": {
+    "delivery_delay": 0,
+    "refund": 0,
+    "wrong_item": 0,
+    "payment_failure": 0,
+    "food_quality": 0,
+    "account": 0
+   },
+   "errors": []
+  },
+  "few_shot": {
+   "accuracy": 1.0,
+   "invalid_rate": 0.0,
+   "precision": {
+    "delivery_delay": 1.0,
+    "refund": 1.0,
+    "wrong_item": 1.0,
+    "payment_failure": 1.0,
+    "food_quality": 1.0,
+    "account": 1.0
+   },
+   "recall": {
+    "delivery_delay": 1.0,
+    "refund": 1.0,
+    "wrong_item": 1.0,
+    "payment_failure": 1.0,
+    "food_quality": 1.0,
+    "account": 1.0
+   },
+   "confusion": [
+    [
+     18,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     13,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     18,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     23,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     13
+    ]
+   ],
+   "invalid_by_class": {
+    "delivery_delay": 0,
+    "refund": 0,
+    "wrong_item": 0,
+    "payment_failure": 0,
+    "food_quality": 0,
+    "account": 0
+   },
+   "errors": []
+  }
+ },
+ "examples": [
+  "delivery time keeps increasing",
+  "I want my money back",
+  "an item is missing from my bag please help",
+  "money was deducted but order failed",
+  "biryani tasted bad and smelled off",
+  "cannot log in to my account"
+ ]
+}

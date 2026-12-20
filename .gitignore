@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Rebuilt / runtime artefacts (not committed on purpose)
+chroma_store/
+logs/
+
+# Frontend build output
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+
+# Not accepted in the submission
+*.ipynb
+*.pdf
+*.docx
+*.png
+*.jpg
+*.svg
+*.ico
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json

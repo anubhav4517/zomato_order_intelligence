@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Dark theme with a red accent, glassmorphism cards. No image files: only gradients. */
+:root {
+  --bg: #0b0b0f;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #e23744;
+  --accent-soft: rgba(226, 55, 68, 0.18);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(226, 55, 68, 0.22), transparent 60%),
+    radial-gradient(50rem 35rem at 110% 10%, rgba(255, 120, 80, 0.12), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 120%, rgba(226, 55, 68, 0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@utility glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+@utility field {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+}
+
+select option {
+  background: #18181b;
+}

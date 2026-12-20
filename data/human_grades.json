@@ -1,0 +1,13 @@
+{
+ "grader_note": "Accuracy grades (1-5) given by reading each answer against the expected policy document. PROVISIONAL: the student must re-read the 8 answers in reports/partD_support_assistant.md and change any grade they disagree with, then re-run scripts/partD_evaluate.py and scripts/partD_report.py.",
+ "grades": [
+  {"id": 1, "accuracy": 1, "note": "answers with the partner-payout policy; the expected missing-item refund policy is not used"},
+  {"id": 2, "accuracy": 5, "note": "correct policy, full refund in 5 to 7 working days"},
+  {"id": 3, "accuracy": 1, "note": "gives the full-refund policy, but cooking had started, so at most 50 percent applies"},
+  {"id": 4, "accuracy": 5, "note": "correct delay-credit policy"},
+  {"id": 5, "accuracy": 1, "note": "answers with the COD limit; unrelated to an unreachable rider"},
+  {"id": 6, "accuracy": 5, "note": "correct automatic reversal policy"},
+  {"id": 7, "accuracy": 4, "note": "correct policy, but it does not say 'no' to the 4,500 order directly"},
+  {"id": 8, "accuracy": 4, "note": "correct deletion policy; 'erase data' is answered by the deletion timeline"}
+ ]
+}
