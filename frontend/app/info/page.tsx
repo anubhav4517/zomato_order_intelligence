@@ -10,16 +10,48 @@ export default function InfoPage() {
   const [info, setInfo] = useState<Info | null>(null);
   const [health, setHealth] = useState<string>("checking...");
   const [error, setError] = useState("");
+  const [infoError, setInfoError] = useState("");
 
   useEffect(() => {
-    api.health().then((h) => setHealth(h.status)).catch(() => setHealth("unreachable"));
-    api.info().then(setInfo).catch((e) => setError(e instanceof ApiError ? e.message : "Unexpected error"));
+    let cancelled = false;
+
+    api
+      .health()
+      .then((h) => {
+        if (!cancelled) setHealth(h.status);
+      })
+      .catch((e: unknown) => {
+        if (cancelled) return;
+        // An ApiError means the server responded with an error; anything else means it couldn't be reached.
+        setHealth(e instanceof ApiError ? "error" : "unreachable");
+      });
+
+    api
+      .info()
+      .then((data) => {
+        if (!cancelled) {
+          setInfo(data);
+          setInfoError("");
+        }
+      })
+      .catch((e: unknown) => {
+        if (cancelled) return;
+        setInfoError(
+          e instanceof ApiError
+            ? e.message
+            : "Could not load model info. Please try again."
+        );
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
     <div className="space-y-6">
       <PageTitle icon={<InfoIcon />} title="Model info" subtitle="GET /info and GET /health" />
-      {error && <ErrorNote message={error} />}
+      {infoError && <ErrorNote message={infoError} />}
       <Card className="flex items-center gap-3">
         <HeartPulse className={health === "ok" ? "text-emerald-400" : "text-red-400"} />
         <span>/health: <code className="font-mono">{JSON.stringify({ status: health })}</code></span>
