@@ -25,7 +25,7 @@ export default function CancelRiskPage() {
     try {
       setResult(await api.cancel(o));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Unexpected error");
+      setError(e instanceof ApiError ? e.message : "Unexpected error please try again later");
     } finally {
       setLoading(false);
     }
